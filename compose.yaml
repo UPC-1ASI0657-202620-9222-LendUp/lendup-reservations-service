@@ -7,8 +7,8 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD required}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD required}
       TZ: UTC
-    ports: ["127.0.0.1:3307:3306"]
-    volumes: ["mysql-data:/var/lib/mysql"]
+    ports: ["127.0.0.1:3317:3306"]
+    volumes: ["mysql-data-local-v2:/var/lib/mysql"]
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 5s
@@ -59,4 +59,5 @@ services:
       retries: 12
 volumes:
   mysql-data:
+  mysql-data-local-v2:
   rabbitmq-data:
